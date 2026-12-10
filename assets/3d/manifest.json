@@ -1,0 +1,138 @@
+[
+  {
+    "id": "P6_49_outdoor_big_stairs_down",
+    "title": "Outdoor Big Stairs",
+    "subtitle": "EMDB P6_49 | 126.8 mm W-MPJPE, 0.93% RTE | 1,559 frames",
+    "tag": "126.8 mm W | 0.93% RTE",
+    "total_frames": 1559,
+    "metrics": {
+      "n_frames": 1559,
+      "ours": {
+        "pa": 50.24,
+        "mpjpe": 74.9,
+        "accel": 3.45,
+        "wa": 82.69,
+        "w": 126.84,
+        "rte": 0.93
+      },
+      "onlinehmr": {
+        "pa": 55.69,
+        "mpjpe": 93.78,
+        "accel": 6.52,
+        "wa": 124.1,
+        "w": 208.95,
+        "rte": 4.2
+      },
+      "human3r": {
+        "pa": 53.8,
+        "mpjpe": 92.73,
+        "accel": 18.76,
+        "wa": 115.86,
+        "w": 176.0,
+        "rte": 1.54
+      }
+    }
+  },
+  {
+    "id": "P7_56_outdoor_stairs_up_down",
+    "title": "Up-and-Down Stair Transition",
+    "subtitle": "EMDB P7_56 | Multi-Turn Elevation Reversal | 1,120 frames",
+    "tag": "248.3 mm W | 0.78% RTE",
+    "total_frames": 1120,
+    "metrics": {
+      "n_frames": 1120,
+      "ours": {
+        "pa": 41.39,
+        "mpjpe": 57.55,
+        "accel": 6.71,
+        "wa": 88.92,
+        "w": 248.32,
+        "rte": 0.78
+      },
+      "onlinehmr": {
+        "pa": 44.5,
+        "mpjpe": 78.87,
+        "accel": 12.96,
+        "wa": 93.25,
+        "w": 296.79,
+        "rte": 1.21
+      },
+      "human3r": {
+        "pa": 56.91,
+        "mpjpe": 83.16,
+        "accel": 23.02,
+        "wa": 155.9,
+        "w": 551.24,
+        "rte": 2.11
+      }
+    }
+  },
+  {
+    "id": "P3_30_outdoor_stairs_down",
+    "title": "Outdoor Stair Descent",
+    "subtitle": "EMDB P3_30 | -6.5 m Elevation Descent | 1,170 frames",
+    "tag": "160.2 mm W | 1.45% RTE",
+    "total_frames": 1170,
+    "metrics": {
+      "n_frames": 1170,
+      "ours": {
+        "pa": 31.62,
+        "mpjpe": 40.77,
+        "accel": 4.4,
+        "wa": 72.61,
+        "w": 160.2,
+        "rte": 1.45
+      },
+      "onlinehmr": {
+        "pa": 34.55,
+        "mpjpe": 45.76,
+        "accel": 7.35,
+        "wa": 127.26,
+        "w": 362.24,
+        "rte": 3.95
+      },
+      "human3r": {
+        "pa": 36.5,
+        "mpjpe": 56.73,
+        "accel": 15.69,
+        "wa": 124.41,
+        "w": 276.82,
+        "rte": 1.11
+      }
+    }
+  },
+  {
+    "id": "P7_58_outdoor_parcours",
+    "title": "Outdoor Beam-Balance Parkour",
+    "subtitle": "EMDB P7_58 | Dynamic Obstacle Balance | 1,332 frames",
+    "tag": "210.6 mm W | 0.75% RTE",
+    "total_frames": 1332,
+    "metrics": {
+      "n_frames": 1332,
+      "ours": {
+        "pa": 41.91,
+        "mpjpe": 60.54,
+        "accel": 7.39,
+        "wa": 83.93,
+        "w": 210.63,
+        "rte": 0.75
+      },
+      "onlinehmr": {
+        "pa": 45.46,
+        "mpjpe": 72.42,
+        "accel": 12.33,
+        "wa": 90.43,
+        "w": 305.28,
+        "rte": 2.7
+      },
+      "human3r": {
+        "pa": 46.58,
+        "mpjpe": 66.67,
+        "accel": 24.81,
+        "wa": 135.23,
+        "w": 422.31,
+        "rte": 1.57
+      }
+    }
+  }
+]
