@@ -1,0 +1,33 @@
+.hero {padding: 112px 0 38px; min-height: 0;}
+.hero-layout {display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: clamp(28px, 4vw, 68px); align-items: center;}
+.hero-copy {min-width: 0;}
+.hero-title {font-family: var(--font-display); font-size: clamp(1.65rem, 2.5vw, 2.35rem); line-height: 1.18; font-weight: 500; letter-spacing: -0.035em;}
+.hero-title .hero-brand-word {display: block; font-size: clamp(4.5rem, 7vw, 6.3rem); line-height: 1; margin-bottom: 22px;}
+.hero-paper-title {display: block;}
+.hero-subtitle {font-size: 1rem; margin: 24px 0; color: var(--ink-light-muted);}
+.hero-authors {display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 0.96rem; line-height: 1.9;}
+.hero-authors > span {white-space: nowrap;}
+.hero-affil {display: grid; grid-template-columns: 1fr; gap: 3px; margin-top: 13px; font-size: 0.79rem; color: var(--ink-light-muted);}
+.hero-affil .affil-sep {display: none;}
+.hero-affil sup {margin-right: 4px;}
+.hero-meta-block {margin-bottom: 26px;}
+.hero-bottom-bar {margin: 0;}
+.hero-video-feature {position: relative; margin: 0; overflow: hidden; border: 1px solid #3b4a59; border-radius: 18px; background: var(--surface-inset); box-shadow: 0 28px 70px #0006;}
+.hero-video-feature video {display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain;}
+.hero-video-feature figcaption {display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; color: var(--ink-light-muted); font-size: 0.8rem;}
+.hero-video-feature figcaption span {display: inline-flex; align-items: center; gap: 8px;}
+.hero-video-feature i {display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--theme-teal);}
+.hero-video-feature button {background: transparent; border: 1px solid var(--border-panel); color: var(--ink-light); padding: 5px 11px; border-radius: 20px; font: inherit; cursor: pointer;}
+.hero-kpi-strip {margin-top: 42px;}
+.film-chapters {gap: 8px; flex-wrap: wrap;}
+.chapter-btn {font-size: 0.77rem; padding: 9px 12px;}
+.film-credit {font-size: 0.76rem; color: var(--ink-light-muted); margin-top: 18px; line-height: 1.8;}
+.film-credit a {color: var(--ink-light-muted); text-decoration: underline; text-underline-offset: 3px;}
+@media (max-width: 800px) {
+  .hero {padding-top: 93px;}
+  .hero-layout {grid-template-columns: 1fr; gap: 32px;}
+  .hero-title {font-size: clamp(1.7rem, 5vw, 2.3rem);}
+  .hero-video-feature {width: min(100%, 480px); justify-self: center;}
+  .hero-affil {font-size: 0.81rem;}
+  .hero-authors {font-size: 0.93rem;}
+}

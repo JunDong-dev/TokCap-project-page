@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 152 152" fill="none">
+<title>TokCap — motion in tokens</title><rect x="-12" y="-8" width="152" height="152" rx="33" fill="#101b28"/>
+<path d="M12 105 63 83 116 105 65 127Z" stroke="#577a94" stroke-opacity=".48" stroke-width="1.5"/>
+<path d="m38 94 52 22M38 116l51-22" stroke="#577a94" stroke-opacity=".25" stroke-width="1"/>
+<path d="M68 28 60 54 32 54" stroke="#5ecdb9" stroke-opacity=".65" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 54 92 40" stroke="#6ac9d2" stroke-opacity=".65" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 54 58 80 35 104" stroke="#6aace1" stroke-opacity=".65" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 80 86 98" stroke="#a98cda" stroke-opacity=".65" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(68 17)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#57a99d"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#9aefd9"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#d9fff6"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(32 45)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#258f82"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#60d8bd"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#a6f7e7"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(92 31)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#418cb9"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#84d4f4"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#ccf3ff"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(60 47)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#269586"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#62dfc0"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#b4ffeb"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(58 73)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#3a83b1"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#78bfe7"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#9edfff"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(35 97)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#596ba7"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#8d9ee5"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#b7caff"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+<g transform="translate(86 91)" stroke-linejoin="round">
+      <path d="M-11-3 0 3V17l-11-6Z" fill="#8263b5"/>
+      <path d="M0 3 11-3v14L0 17Z" fill="#b193ed"/>
+      <path d="m0-9 11 6-11 6-11-6Z" fill="#ded0ff"/>
+      <path d="m-10-3 10 5 10-5" stroke="white" stroke-opacity=".3" stroke-width=".7"/>
+    </g>
+</svg>

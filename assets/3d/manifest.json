@@ -1,0 +1,162 @@
+[
+  {
+    "id": "P6_49_outdoor_big_stairs_down",
+    "title": "Outdoor Big Stairs",
+    "subtitle": "EMDB-2 \u00b7 1,559 frames \u00b7 full sequence",
+    "tag": "126.83 mm W",
+    "total_frames": 1559,
+    "metrics": {
+      "n_frames": 1559,
+      "valid_frames": 1559,
+      "ours": {
+        "pa": 50.240736454725266,
+        "mpjpe": 74.90380853414536,
+        "w": 126.83449473696079,
+        "wa": 82.69011263208101,
+        "accel": 3.446580171585083,
+        "rte": 0.9309612214565277
+      },
+      "onlinehmr": {
+        "pa": 55.68881705403328,
+        "mpjpe": 93.77848356962204,
+        "w": 208.9507978780672,
+        "wa": 124.10374027127406,
+        "accel": 6.520458221435547,
+        "rte": 4.20447401702404
+      },
+      "human3r": {
+        "pa": 53.79665270447731,
+        "mpjpe": 92.73175150156021,
+        "w": 175.9965951269907,
+        "wa": 115.85990634768953,
+        "accel": 18.760950088500977,
+        "rte": 1.5426728874444962
+      }
+    },
+    "asset_base": "assets/3d/replay_full_v2/P6_49_outdoor_big_stairs_down",
+    "topology": "assets/3d/replay_full_v2/smpl_replay_topology.json",
+    "input_video": "assets/videos/input/replay_full_v2/P6_49_outdoor_big_stairs_down.mp4",
+    "input_fps": 30,
+    "initial_view": "follow"
+  },
+  {
+    "id": "P3_30_outdoor_stairs_down",
+    "title": "Outdoor Stair Descent",
+    "subtitle": "EMDB-2 \u00b7 1,170 frames \u00b7 full sequence",
+    "tag": "160.20 mm W",
+    "total_frames": 1170,
+    "metrics": {
+      "n_frames": 1170,
+      "valid_frames": 1137,
+      "ours": {
+        "pa": 31.620584428310394,
+        "mpjpe": 40.76957702636719,
+        "w": 160.20035392606897,
+        "wa": 72.61222560885923,
+        "accel": 4.331480979919434,
+        "rte": 1.4471257105469704
+      },
+      "onlinehmr": {
+        "pa": 34.54567864537239,
+        "mpjpe": 45.76294124126434,
+        "w": 362.23957953708884,
+        "wa": 127.25640243087406,
+        "accel": 7.267209053039551,
+        "rte": 3.9514444768428802
+      },
+      "human3r": {
+        "pa": 35.75007617473602,
+        "mpjpe": 55.45220524072647,
+        "w": 274.5247133031894,
+        "wa": 119.51491290807934,
+        "accel": 13.911869049072266,
+        "rte": 1.1131362058222294
+      }
+    },
+    "asset_base": "assets/3d/replay_full_v2/P3_30_outdoor_stairs_down",
+    "topology": "assets/3d/replay_full_v2/smpl_replay_topology.json",
+    "input_video": "assets/videos/input/replay_full_v2/P3_30_outdoor_stairs_down.mp4",
+    "input_fps": 30,
+    "initial_view": "follow"
+  },
+  {
+    "id": "P4_35_indoor_walk",
+    "title": "Indoor Walk",
+    "subtitle": "EMDB-2 \u00b7 1,244 frames \u00b7 full sequence",
+    "tag": "163.00 mm W",
+    "total_frames": 1244,
+    "metrics": {
+      "n_frames": 1244,
+      "valid_frames": 1226,
+      "ours": {
+        "pa": 27.820313349366188,
+        "mpjpe": 75.70623606443405,
+        "w": 162.99792677737761,
+        "wa": 69.25776913815571,
+        "accel": 3.2749104499816895,
+        "rte": 1.9927332177758217
+      },
+      "onlinehmr": {
+        "pa": 30.984586104750633,
+        "mpjpe": 45.709844678640366,
+        "w": 203.39988253439427,
+        "wa": 83.25899846013179,
+        "accel": 5.311994552612305,
+        "rte": 2.001647837460041
+      },
+      "human3r": {
+        "pa": 29.070820659399033,
+        "mpjpe": 49.09295216202736,
+        "w": 192.42496608715462,
+        "wa": 107.44735220244814,
+        "accel": 10.897583961486816,
+        "rte": 1.6006965190172195
+      }
+    },
+    "asset_base": "assets/3d/replay_full_v2/P4_35_indoor_walk",
+    "topology": "assets/3d/replay_full_v2/smpl_replay_topology.json",
+    "input_video": "assets/videos/input/replay_full_v2/P4_35_indoor_walk.mp4",
+    "input_fps": 30,
+    "initial_view": "follow"
+  },
+  {
+    "id": "P0_09_outdoor_walk",
+    "title": "Outdoor Walk",
+    "subtitle": "EMDB-2 \u00b7 2,009 frames \u00b7 full sequence",
+    "tag": "170.39 mm W",
+    "total_frames": 2009,
+    "metrics": {
+      "n_frames": 2009,
+      "valid_frames": 2009,
+      "ours": {
+        "pa": 34.20272096991539,
+        "mpjpe": 59.564895927906036,
+        "w": 170.39261526750533,
+        "wa": 65.74245352339187,
+        "accel": 4.594598770141602,
+        "rte": 1.215956173837185
+      },
+      "onlinehmr": {
+        "pa": 35.23361682891846,
+        "mpjpe": 50.53415521979332,
+        "w": 402.93529987097855,
+        "wa": 103.28149128672257,
+        "accel": 7.230942249298096,
+        "rte": 2.833789959549904
+      },
+      "human3r": {
+        "pa": 34.884341061115265,
+        "mpjpe": 45.29131576418877,
+        "w": 232.86741369597766,
+        "wa": 87.57611170474898,
+        "accel": 14.246286392211914,
+        "rte": 1.8939221277832985
+      }
+    },
+    "asset_base": "assets/3d/replay_full_v2/P0_09_outdoor_walk",
+    "topology": "assets/3d/replay_full_v2/smpl_replay_topology.json",
+    "input_video": "assets/videos/input/replay_full_v2/P0_09_outdoor_walk.mp4",
+    "input_fps": 30,
+    "initial_view": "follow"
+  }
+]
