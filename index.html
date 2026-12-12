@@ -6,17 +6,11 @@
   <title>TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture</title>
   <meta name="description" content="TokCap unifies local articulation, root kinematics, and body shape behind a common discrete categorical interface for streaming global monocular motion capture at 52.11 FPS (core generator 1,350 FPS)." />
 
-  <!-- Editorial SIGGRAPH Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0c131c" />
-  <link rel="stylesheet" href="assets/css/style.css?v=local5" />
-  <link rel="stylesheet" href="assets/css/theme-dark.css?v=1" />
-
-  <!-- Local vendored Three.js ES module importmap -->
+  <meta name="theme-color" content="#080b10" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/studio.css" />
   <script type="importmap">
     {
       "imports": {
@@ -25,141 +19,98 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="assets/css/film-redesign.css?v=2" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/tokcap-icon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/tokcap-icon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/tokcap-icon-180.png" />
-  <link rel="stylesheet" href="assets/css/header-brand.css?v=1" />
 </head>
-<body>
-
-  <!-- =====================================================================
-       Transparent Overlay Editorial Top Bar (CodeV-Inspired)
-       ===================================================================== -->
-  <nav id="site-nav" class="navbar" aria-label="Page sections">
-    <div class="nav-inner">
-<a class="nav-project-mark" href="#top" aria-label="TokCap homepage"><img src="assets/brand/tokcap-mark.svg" width="36" height="38" alt="" /></a>
-      <ul class="nav-links">
-        <li><a href="#project-film">Film</a></li>
-        <li><a href="#comparisons">Comparisons</a></li>
-        <li><a href="#studio-3d">3DGS Studio</a></li>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#method-anim">Method</a></li>
-        <li><a href="#multiperson">Multi-Person</a></li>
-        <li><a href="#experiments">Experiments</a></li>
-        <li><a href="#bibtex">BibTeX</a></li>
-      </ul>
-
+<body id="top">
+  <nav id="site-nav" class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top"><img src="assets/brand/tokcap-mark.svg" width="34" height="36" alt="" />TokCap</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#comparisons">Comparisons</a>
+        <a href="#studio-3d">3D Studio</a>
+        <a href="#overview">Overview</a>
+        <a href="#method-anim">Method</a>
+        <a href="#multiperson">Multi-Person</a>
+        <a href="#experiments">Results</a>
+        <a href="#bibtex">Citation</a>
+      </div>
+      <div class="nav-resources">
+        <a class="repo-link arxiv-link" role="link" aria-disabled="true" title="arXiv · Coming soon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6M9 16h5"/>
+          </svg>
+          arXiv
+        </a>
+        <a class="repo-link" href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.12c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </nav>
-
-  <!-- =====================================================================
-       Full-length RGB input with TokCap mesh
-       ===================================================================== -->
-  <header id="top" class="hero">
-<div class="hero-depth-scene" aria-hidden="true">
-      <div class="hero-depth-media">
-        <video id="hero-bg-video" src="assets/videos/tokcap_mesh_cover.mp4" poster="assets/videos/tokcap_mesh_cover.jpg" autoplay loop muted playsinline></video>
+  <main>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1><span class="display-name">TokCap</span> <span class="paper-title">All-in-Tokens Real-Time <br/><span>World-Grounded</span> Video <span>Motion Capture</span></span></h1>
+          <div class="hero-authors"><span>Jun Dong<sup>1</sup></span><span>Zhongyuan Hu<sup>1</sup></span><span>Ronghui Li<sup>1</sup></span><span>Jiazhi Shu<sup>2</sup></span><span>Yunqi Zhao<sup>1</sup></span><span>Yifei Zhu<sup>3</sup></span><span>Linchao Bao<sup>4</sup></span><span>Di Kang<sup>4</sup></span><div class="author-pair"><span>Taku Komura<sup>5</sup></span><span>Xiu Li<sup>1,†</sup></span></div></div>
+          <details class="affiliations">
+            <summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v7"/></svg> Affiliations <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="hero-affil">
+              <span><sup>1</sup>Tsinghua University, China</span>
+              <span><sup>2</sup>The Hong Kong University of Science and Technology, China</span>
+              <span><sup>3</sup>Tohoku University, Japan</span>
+              <span><sup>4</sup>Tencent, China</span>
+              <span><sup>5</sup>The University of Hong Kong, China</span>
+              <span><sup>†</sup>Corresponding author</span>
+            </div>
+          </details>
+          <div class="hero-actions">
+            <a href="#studio-3d" class="btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Explore 3D Studio</a>
+            <button type="button" class="btn" id="watch-video" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><span class="video-label">Watch Video <small>Coming soon</small></span></button>
+          </div>
+        </div>
+        <figure class="motion" aria-label="TokCap motion reconstruction">
+          <div class="motion-stage">
+            <div class="floor" aria-hidden="true"></div>
+            <canvas id="motion-canvas" role="img" aria-label="TokCap reconstruction of one continuous parkour sequence, from approach through jump and landing"></canvas>
+          </div>
+          <figcaption class="transport" hidden>
+            <button id="motion-play" aria-label="Play motion" title="Play motion"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="3.4"/></svg></button>
+            <input type="range" min="0" max="12000" step="20" value="5140" aria-label="Motion timeline" id="motion-time" />
+          </figcaption>
+        </figure>
       </div>
-      <div class="hero-depth-floor"></div>
-      <div class="hero-depth-shade"></div>
-    </div>
-    <div class="container hero-content">
+      <dl class="container metrics">
+        <div><dt>End-to-end on RTX 4090</dt><dd>52.11 <span>FPS</span></dd></div>
+        <div><dt>Core motion generator</dt><dd>1,350 <span>FPS</span></dd></div>
+        <div><dt>3DPW PA-MPJPE</dt><dd>37.42 <span>mm</span></dd></div>
+        <div><dt>EMDB-2 W-MPJPE</dt><dd>226.96 <span>mm</span></dd></div>
+      </dl>
+    </header>
+    <dialog id="media-dialog" aria-labelledby="media-title">
+      <div class="dialog-head"><h2 id="media-title">TokCap demo</h2><button aria-label="Close" id="close-media"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <video id="demo" controls playsinline muted loop preload="none"></video>
+      <div id="figure-zoom" hidden><img alt="" /></div>
+    </dialog>
 
-      <h1 class="hero-title">
-        <span class="hero-brand-lockup"><img class="hero-brand-mark" src="assets/brand/tokcap-mark.svg" width="86" height="92" alt="" /><span class="hero-brand-word">TokCap</span><span class="hero-colon">:</span></span>
-        All-in-Tokens Real-Time<br />World-Grounded Video Motion Capture
-      </h1>
-
-      <div class="hero-meta-block">
-        <div class="hero-authors"><span>Jun Dong<sup>1</sup></span><span>Zhongyuan Hu<sup>1</sup></span><span>Jiazhi Shu<sup>2</sup></span><span>Ronghui Li<sup>1</sup></span><span>Yunqi Zhao<sup>1</sup></span><span>Yifei Zhu<sup>3</sup></span><span>Linchao Bao<sup>4</sup></span><span>Di Kang<sup>4</sup></span><span>Taku Komura<sup>5</sup></span><span>Xiu Li<sup>1,†</sup></span></div>
-        <div class="hero-affil">
-          <span><sup>1</sup>Tsinghua University, China</span>
-          <span class="affil-sep">|</span>
-          <span><sup>2</sup>The Hong Kong University of Science and Technology, China</span>
-          <span class="affil-sep">|</span>
-          <span><sup>3</sup>Tohoku University, Japan</span>
-          <span class="affil-sep">|</span>
-          <span><sup>4</sup>Tencent, China</span>
-          <span class="affil-sep">|</span>
-          <span><sup>5</sup>The University of Hong Kong, China</span>
-          <span class="affil-sep">|</span>
-          <span><sup>†</sup>Corresponding author</span>
-        </div>
-      </div>
-
-      <div class="hero-bottom-bar">
-        <div class="hero-actions"><a class="btn btn-repository" href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer" aria-label="TokCap on GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.12c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
-          <button type="button" class="btn btn-paper" aria-disabled="true" title="arXiv link coming soon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span>arXiv</span><span class="resource-soon">Coming soon</span></button>
-
-          <button id="watch-project-film" type="button" class="btn btn-cyan btn-film-soon" disabled aria-disabled="true" title="Project film coming soon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Watch Film</span><span class="resource-soon">Coming soon</span>
-          </button>
-          <a href="#studio-3d" class="btn btn-green">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            <span>Interactive 3D</span>
-          </a>
-          <a href="#experiments" class="btn btn-ghost">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            <span>Experiments</span>
-          </a>
-        </div>
-
-      </div>
-
-
-<div class="hero-depth-controls"><span>Original video + TokCap</span><button id="hero-video-toggle" type="button" aria-label="Pause cover video">Pause</button></div>
-      <!-- Headline Verified KPI Strip -->
-      <div class="hero-kpi-strip">
-        <div class="hero-kpi">
-          <span class="hero-kpi-lbl">Streaming Ranking</span>
-          <span class="hero-kpi-val val-green">11 / 11 #1</span>
-          <span class="hero-kpi-sub">Clean sweep on 3DPW &amp; EMDB</span>
-        </div>
-        <div class="hero-kpi">
-          <span class="hero-kpi-lbl">Local Pose Accuracy</span>
-          <span class="hero-kpi-val"><span class="val-cyan">37.42</span> / <span class="val-green">73.11</span></span>
-          <span class="hero-kpi-sub">3DPW PA | EMDB-1 MPJPE (mm)</span>
-        </div>
-        <div class="hero-kpi">
-          <span class="hero-kpi-lbl">EMDB-2 World Fidelity</span>
-          <span class="hero-kpi-val val-cyan">226.96 mm</span>
-          <span class="hero-kpi-sub">WA 84.22 mm | 1.71% RTE</span>
-        </div>
-        <div class="hero-kpi">
-          <span class="hero-kpi-lbl">Throughput (RTX 4090)</span>
-          <span class="hero-kpi-val val-orange">52.11 FPS</span>
-          <span class="hero-kpi-sub">Core 0.74 ms (1,350 FPS)</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Signature 3px CodeV Tri-Color Accent Rule -->
-    <div class="hero-triad-rule" aria-hidden="true"></div>
-  </header>
-
-  <!-- =====================================================================
-       Section 01: SIGGRAPH Project Showcase Film (Dark Cinema Surface)
-       ===================================================================== -->
-  <section id="project-film" class="section surface-cinema-alt film-coming-soon-section">
+  <section id="comparisons" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
-        <h2 class="section-heading">Project Film</h2>
-        <p class="film-availability">Coming soon</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="comparisons" class="section surface-cinema-alt comparison-section">
-    <div class="container">
-      <div class="section-header-editorial dark">
-        <h2 class="section-heading">Motion Comparisons</h2>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 &nbsp; / &nbsp; Video results</span>
+          <h2>Motion comparisons</h2>
+        </div>
+        <div class="gallery-controls">
+          <span id="gallery-index" aria-live="polite"></span>
+          <button aria-label="Previous comparisons" id="previous"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+          <button aria-label="Next comparisons" id="next"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
       </div>
       <div class="comparison-grid">
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P6_49_outdoor_big_stairs_down_s315_selected.mp4" poster="assets/videos/comparisons/P6_49_outdoor_big_stairs_down_s315_selected_poster.jpg" aria-label="Stair Descent comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P6_49_outdoor_big_stairs_down_s315_selected.mp4" data-poster="assets/videos/comparisons/P6_49_outdoor_big_stairs_down_s315_selected_poster.jpg" aria-label="Stair Descent comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Stair Descent" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -169,7 +120,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P3_29_outdoor_stairs_up_s105_selected.mp4" poster="assets/videos/comparisons/P3_29_outdoor_stairs_up_s105_selected_poster.jpg" aria-label="Stair Ascent comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P3_29_outdoor_stairs_up_s105_selected.mp4" data-poster="assets/videos/comparisons/P3_29_outdoor_stairs_up_s105_selected_poster.jpg" aria-label="Stair Ascent comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Stair Ascent" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -179,7 +130,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P7_56_outdoor_stairs_up_down_s285_selected.mp4" poster="assets/videos/comparisons/P7_56_outdoor_stairs_up_down_s285_selected_poster.jpg" aria-label="Stair Reversal comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P7_56_outdoor_stairs_up_down_s285_selected.mp4" data-poster="assets/videos/comparisons/P7_56_outdoor_stairs_up_down_s285_selected_poster.jpg" aria-label="Stair Reversal comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Stair Reversal" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -189,7 +140,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P4_37_outdoor_run_circle_s75_selected.mp4" poster="assets/videos/comparisons/P4_37_outdoor_run_circle_s75_selected_poster.jpg" aria-label="Circular Run comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P4_37_outdoor_run_circle_s75_selected.mp4" data-poster="assets/videos/comparisons/P4_37_outdoor_run_circle_s75_selected_poster.jpg" aria-label="Circular Run comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Circular Run" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -199,7 +150,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P7_58_outdoor_parcours_s165_selected.mp4" poster="assets/videos/comparisons/P7_58_outdoor_parcours_s165_selected_poster.jpg" aria-label="Obstacle Course comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P7_58_outdoor_parcours_s165_selected.mp4" data-poster="assets/videos/comparisons/P7_58_outdoor_parcours_s165_selected_poster.jpg" aria-label="Obstacle Course comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Obstacle Course" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -209,7 +160,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P0_09_outdoor_walk_s195_selected.mp4" poster="assets/videos/comparisons/P0_09_outdoor_walk_s195_selected_poster.jpg" aria-label="Outdoor Walk comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P0_09_outdoor_walk_s195_selected.mp4" data-poster="assets/videos/comparisons/P0_09_outdoor_walk_s195_selected_poster.jpg" aria-label="Outdoor Walk comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Outdoor Walk" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -219,7 +170,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P3_29_outdoor_stairs_up_s870_selected.mp4" poster="assets/videos/comparisons/P3_29_outdoor_stairs_up_s870_selected_poster.jpg" aria-label="Stair Exit comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P3_29_outdoor_stairs_up_s870_selected.mp4" data-poster="assets/videos/comparisons/P3_29_outdoor_stairs_up_s870_selected_poster.jpg" aria-label="Stair Exit comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Stair Exit" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -229,7 +180,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/P7_58_outdoor_parcours_s645_selected.mp4" poster="assets/videos/comparisons/P7_58_outdoor_parcours_s645_selected_poster.jpg" aria-label="Balance Walk comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/P7_58_outdoor_parcours_s645_selected.mp4" data-poster="assets/videos/comparisons/P7_58_outdoor_parcours_s645_selected_poster.jpg" aria-label="Balance Walk comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Balance Walk" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -239,7 +190,7 @@
         </article>
         <article class="comparison-card">
           <div class="comparison-media">
-            <video src="assets/videos/comparisons/downtown_runForBus_00_0_s75_selected.mp4" poster="assets/videos/comparisons/downtown_runForBus_00_0_s75_selected_poster.jpg" aria-label="Running for the Bus comparison" controls playsinline preload="none"></video>
+            <video src="assets/videos/comparisons/downtown_runForBus_00_0_s75_selected.mp4" data-poster="assets/videos/comparisons/downtown_runForBus_00_0_s75_selected_poster.jpg" aria-label="Running for the Bus comparison" controls playsinline preload="none"></video>
             <button class="comparison-play" type="button" aria-label="Play Running for the Bus" hidden>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
             </button>
@@ -251,21 +202,16 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 02: Interactive 3DGS Scene & World-Space SMPL Studio (Dark)
-       ===================================================================== -->
-  <section id="studio-3d" class="section surface-cinema">
+  <section id="studio-3d" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <h2 class="section-heading">Interactive 3D Replay</h2>
+          <span class="eyebrow">02 &nbsp; / &nbsp; 3D Studio</span>
+          <h2>Interactive 3D replay</h2>
         </div>
-        <p class="section-lead">
-          Compare three methods and ground truth in a 3D Gaussian scene with synchronized video.
-        </p>
+        <p>Compare TokCap with two other methods and ground truth in a 3D Gaussian scene synchronized with the input video.</p>
       </div>
 
-      <!-- 4 Sequence Selector Pills -->
       <div id="seq-selector-3d" class="seq-selector"></div>
 
       <div class="studio-3d-shell">
@@ -285,13 +231,13 @@
           <!-- Top-Right Live Per-Frame Telemetry HUD -->
           <div class="hud-top-right">
             <div class="hud-title">
-              <span>Live Telemetry</span>
-              <span>Drift / Accel</span>
+              <span>Live metrics</span>
+              <span>Drift / Accel.</span>
             </div>
             <div class="hud-live-row">
               <span><span class="model-dot" style="background:#28b8f0;"></span><strong style="color:#f4f7fa;">TokCap</strong></span>
               <span id="hud-ours-drift" class="hud-val" style="color:#28b8f0;">-- mm</span>
-              <span id="hud-ours-acc" class="hud-val" style="color:#7ad63b;">--</span>
+              <span id="hud-ours-acc" class="hud-val" style="color:#68ead2;">--</span>
             </div>
             <div class="hud-live-row">
               <span><span class="model-dot" style="background:var(--model-onlinehmr);"></span><span style="color:#94a3b8;">OnlineHMR</span></span>
@@ -308,19 +254,19 @@
           <!-- Bottom-Left Camera Viewpoint Presets -->
           <div class="hud-bottom-left">
             <button class="cam-btn active" data-cam="overview">Overview</button>
-            <button class="cam-btn" data-cam="follow">Follow TokCap</button>
+            <button class="cam-btn" data-cam="follow">Follow</button>
             <button class="cam-btn" data-cam="top">Top-Down</button>
-            <button class="cam-btn" data-cam="side">Side Elevation</button>
+            <button class="cam-btn" data-cam="side">Side</button>
           </div>
 
-          <div class="hud-bottom-right">Left-drag Orbit | Right-drag Pan | Scroll Zoom</div>
+          <div class="hud-bottom-right">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
         </div>
 
         <!-- Playback Controls, Layer Toggles, 3DGS Sliders & Drift Sparkline -->
         <div class="studio-controls">
           <div class="playback-row">
             <button id="play-btn-3d" class="play-btn" title="Play / Pause">❚❚</button>
-            <input id="timeline-3d" class="timeline-slider" type="range" min="0" max="209" step="0.1" value="0" />
+            <input id="timeline-3d" aria-label="3D replay frame" class="timeline-slider" type="range" min="0" max="209" step="0.1" value="0" />
             <span id="frame-readout-3d" class="frame-readout">F 0000 / 1559</span>
             <div class="speed-group">
               <button class="speed-btn" data-speed3d="0.5">0.5×</button>
@@ -329,43 +275,46 @@
             </div>
           </div>
 
-          <div class="toggle-bar">
-            <div class="toggle-group">
-              <button class="layer-toggle layer-gsplat active" data-layer="gsplat"><span class="model-dot" style="background:linear-gradient(135deg,#ff9829,#7ad63b,#28b8f0);margin:0;"></span>3DGS Scene</button>
-              <button class="layer-toggle active" data-layer="ours"><span class="model-dot" style="background:#28b8f0;margin:0;"></span>TokCap (Ours)</button>
-              <button class="layer-toggle active" data-layer="gt"><span class="model-dot" style="background:#cbd5e1;margin:0;"></span>Ground Truth</button>
-              <button class="layer-toggle active" data-layer="onlinehmr"><span class="model-dot" style="background:var(--model-onlinehmr);margin:0;"></span>OnlineHMR</button>
-              <button class="layer-toggle active" data-layer="human3r"><span class="model-dot" style="background:var(--model-human3r);margin:0;"></span>Human3R</button>
+          <details class="scene-options">
+            <summary>Layers &amp; scene settings <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="toggle-bar">
+              <div class="toggle-group">
+                <button class="layer-toggle layer-gsplat active" data-layer="gsplat"><span class="model-dot" style="background:linear-gradient(135deg,#ff9829,#7ad63b,#28b8f0);margin:0;"></span>3DGS Scene</button>
+                <button class="layer-toggle active" data-layer="ours"><span class="model-dot" style="background:#28b8f0;margin:0;"></span>TokCap (Ours)</button>
+                <button class="layer-toggle active" data-layer="gt"><span class="model-dot" style="background:#cbd5e1;margin:0;"></span>Ground Truth</button>
+                <button class="layer-toggle active" data-layer="onlinehmr"><span class="model-dot" style="background:var(--model-onlinehmr);margin:0;"></span>OnlineHMR</button>
+                <button class="layer-toggle active" data-layer="human3r"><span class="model-dot" style="background:var(--model-human3r);margin:0;"></span>Human3R</button>
+              </div>
+              <div class="toggle-group">
+                <button class="layer-toggle active" data-layer="trails">Trajectories</button>
+                <button class="layer-toggle active" data-layer="cameras"><span class="model-dot" style="background:#75ddb6;margin:0;"></span>Cameras</button>
+                <button class="layer-toggle active" data-layer="grid">Grid</button>
+              </div>
             </div>
-            <div class="toggle-group">
-              <button class="layer-toggle active" data-layer="trails">Trajectories</button>
-              <button class="layer-toggle active" data-layer="cameras"><span class="model-dot" style="background:#7ad63b;margin:0;"></span>Cameras</button>
-              <button class="layer-toggle active" data-layer="grid">Grid</button>
-            </div>
-          </div>
 
-          <!-- 3DGS Scene Rendering Controls -->
-          <div class="gsplat-sliders-row">
-            <div class="preset-group" aria-label="3D Studio View Presets">
-              <span class="gsplat-lbl">View Preset</span>
-              <button class="preset-btn" data-preset="clean">Studio Clean</button>
-              <button class="preset-btn active" data-preset="compare">Full Compare</button>
-              <button class="preset-btn" data-preset="pure">Scene + TokCap</button>
+            <!-- 3DGS Scene Rendering Controls -->
+            <div class="gsplat-sliders-row">
+              <div class="preset-group" aria-label="3D Studio View Presets">
+                <span class="gsplat-lbl">View Preset</span>
+                <button class="preset-btn" data-preset="clean">Studio Clean</button>
+                <button class="preset-btn active" data-preset="compare">Full Compare</button>
+                <button class="preset-btn" data-preset="pure">Scene + TokCap</button>
+              </div>
+              <label class="gsplat-slider-item">
+                <span class="gsplat-lbl">3DGS Splat Radius</span>
+                <input id="gsplat-scale-slider" type="range" min="0.60" max="2.40" step="0.05" value="1.32" />
+                <span id="gsplat-scale-val" class="mono gsplat-val">1.32×</span>
+              </label>
+              <label class="gsplat-slider-item">
+                <span class="gsplat-lbl">Scene Opacity</span>
+                <input id="gsplat-opacity-slider" type="range" min="0.15" max="1.00" step="0.01" value="0.94" />
+                <span id="gsplat-opacity-val" class="mono gsplat-val">94%</span>
+              </label>
             </div>
-            <label class="gsplat-slider-item">
-              <span class="gsplat-lbl">3DGS Splat Radius</span>
-              <input id="gsplat-scale-slider" type="range" min="0.60" max="2.40" step="0.05" value="1.32" />
-              <span id="gsplat-scale-val" class="mono gsplat-val">1.32×</span>
-            </label>
-            <label class="gsplat-slider-item">
-              <span class="gsplat-lbl">Scene Opacity</span>
-              <input id="gsplat-opacity-slider" type="range" min="0.15" max="1.00" step="0.01" value="0.94" />
-              <span id="gsplat-opacity-val" class="mono gsplat-val">94%</span>
-            </label>
-          </div>
+          </details>
 
           <div class="sparkline-wrap" title="Click or drag anywhere on the error chart to scrub the 3D scene">
-            <span class="sparkline-label">INSTANTANEOUS ROOT DRIFT (mm ↓) — CLICK OR DRAG TO SCRUB</span>
+            <span class="sparkline-label">Root drift (mm) · Drag to scrub</span>
             <canvas id="drift-sparkline"></canvas>
           </div>
         </div>
@@ -376,28 +325,26 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 03: Abstract, Teaser & Core Design Pillars
-       ===================================================================== -->
-  <section id="overview" class="section surface-cinema-alt">
+  <section id="overview" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <span class="section-overline">03 / OVERVIEW</span>
-          <h2 class="section-heading">Abstract &amp; All-in-Tokens Paradigm</h2>
+          <span class="eyebrow">03 &nbsp; / &nbsp; Overview</span>
+          <h2>All-in-Tokens</h2>
         </div>
+
       </div>
 
-      <div class="paper-card abstract-card">
+      <div class="abstract-card">
         <p>
           Streaming monocular motion capture must carry a person's motion state across partial observations and place the recovered motion in a metric world frame as the camera moves. We present <strong>TokCap</strong>, which predicts articulation, root motion, and body shape through a common categorical interface. <strong>Hard token indices</strong> carry the recovered state across windows, while <strong>distribution-based decoding</strong> reconstructs continuous motion. A frame-aligned masked predictor uses video and token history to recover the target frames in parallel within each bounded window. Finally, causal metric visual odometry and geometric updates based on image alignment and foot contact place the decoded body in world coordinates. Among existing streaming methods, TokCap achieves state-of-the-art local pose accuracy, temporal smoothness, and world-space trajectory fidelity across 3DPW and EMDB while reaching an estimated end-to-end throughput of <strong>52.11 FPS</strong> on an RTX 4090, with the core two-stage discrete token generator reaching <strong>1,350 FPS (0.74 ms/frame)</strong>. This work establishes a homogeneous discrete supervision paradigm for human motion capture and provides a natural token policy-space foundation for downstream reinforcement learning.
         </p>
       </div>
 
       <!-- Paper Fig. 1: All-in-Tokens Teaser -->
-      <figure class="paper-card figure-card">
+      <figure class="figure-card">
         <div class="figure-stage">
-          <img src="assets/images/teaser.png" alt="An all-in-tokens paradigm for online video motion capture" loading="lazy" />
+          <img src="assets/images/teaser.png" width="5729" height="2235" alt="An all-in-tokens paradigm for online video motion capture" loading="lazy" />
         </div>
         <figcaption class="figure-caption">
           <strong>An all-in-tokens paradigm for online video motion capture.</strong>
@@ -405,7 +352,6 @@
         </figcaption>
       </figure>
 
-      <!-- Three CodeV-Style Editorial Capability Cards with Tri-Color Top Rules -->
       <div class="pillars-grid">
         <div class="pillar-card pillar-orange">
           <div class="pillar-kicker">01 / REPRESENTATION</div>
@@ -426,16 +372,14 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 04: Interactive Animated Inference Pipeline
-       ===================================================================== -->
-  <section id="method-anim" class="section surface-cinema-alt">
+  <section id="method-anim" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <span class="section-overline">04 / METHOD ARCHITECTURE</span>
-          <h2 class="section-heading">How TokCap works</h2>
+          <span class="eyebrow">04 &nbsp; / &nbsp; Method</span>
+          <h2>How TokCap works</h2>
         </div>
+
       </div>
 
       <!-- Interactive inference diagram -->
@@ -449,11 +393,11 @@
             <button class="stage-pill" data-stage="4">5. World Grounding</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button id="arch-play-toggle" class="stage-flow-btn active">❚❚ Auto Flow</button>
+            <button id="arch-play-toggle" class="stage-flow-btn active">Pause flow</button>
           </div>
         </div>
 
-        <div class="arch-canvas-wrap">
+        <div class="arch-canvas-wrap" tabindex="0" role="region" aria-label="Scrollable diagram of the pipeline">
           <svg id="arch-svg" viewBox="0 0 1120 390" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="gradBlueLight" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -498,7 +442,7 @@
 
             <path id="flow-s1-hist" class="flow-line" d="M 576 124 L 606 124 L 606 66 L 576 66" stroke="#ffbd7f" marker-end="url(#arrowAmber)" />
             <path class="flow-pulse" d="M 576 124 L 606 124 L 606 66 L 576 66" stroke="#ffbd7f" />
-            <text x="610" y="56" fill="#ffca96" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">Hard Indices</text>
+            <text x="610" y="56" fill="#ffca96" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Hard Indices</text>
 
             <path id="flow-s1-dec" class="flow-line" d="M 576 146 L 656 110" stroke="#75cff9" marker-end="url(#arrowBlue)" />
             <path class="flow-pulse" d="M 576 146 L 656 110" stroke="#75cff9" />
@@ -522,8 +466,8 @@
 
             <g id="node-stream" class="arch-node" data-stage="0">
               <rect class="node-box" x="16" y="132" width="148" height="106" rx="12" fill="#152332" stroke="#4d6076" stroke-width="1.5" />
-              <text x="90" y="160" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700">RGB Video Stream</text>
-              <text id="svg-chunk-text" x="90" y="184" text-anchor="middle" fill="#75cff9" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">Chunk B=68 | 52.1 FPS</text>
+              <text x="90" y="160" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="13" font-weight="700">RGB Video Stream</text>
+              <text id="svg-chunk-text" x="90" y="184" text-anchor="middle" fill="#75cff9" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Chunk B=68 | 52.1 FPS</text>
               <text x="90" y="205" text-anchor="middle" fill="#a8bace" font-family="Inter, sans-serif" font-size="10.5">Causal Window</text>
               <rect x="34" y="216" width="112" height="9" rx="4" fill="#30455b" />
               <rect x="34" y="216" width="84" height="9" rx="4" fill="#75cff9" opacity="0.85" />
@@ -531,7 +475,7 @@
 
             <g id="node-frontend" class="arch-node" data-stage="0">
               <rect class="node-box" x="212" y="114" width="146" height="106" rx="12" fill="url(#gradBlueLight)" stroke="#4d789d" stroke-width="1.5" />
-              <text x="285" y="144" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700">Visual Frontend</text>
+              <text x="285" y="144" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="13" font-weight="700">Visual Frontend</text>
               <text x="285" y="166" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">Person Detection &amp; 2D Pose</text>
               <text x="285" y="185" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">Image &amp; Pose Priors</text>
               <text x="285" y="206" text-anchor="middle" fill="#75cff9" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Per-Frame Cues</text>
@@ -539,40 +483,40 @@
 
             <g id="node-history" class="arch-node" data-stage="2">
               <rect class="node-box" x="406" y="46" width="170" height="48" rx="10" fill="#3b2b21" stroke="#966c46" stroke-width="1.5" />
-              <text x="491" y="67" text-anchor="middle" fill="#ffdab3" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700">Causal History Bank</text>
+              <text x="491" y="67" text-anchor="middle" fill="#ffdab3" font-family="Inter, sans-serif" font-size="12" font-weight="700">Causal History Bank</text>
               <text id="svg-hist-text" x="491" y="84" text-anchor="middle" fill="#ffca96" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Past Discrete Tokens</text>
             </g>
 
             <g id="node-s1" class="arch-node" data-stage="1">
               <rect class="node-box" x="406" y="110" width="170" height="106" rx="12" fill="url(#gradBlueLight)" stroke="#4d789d" stroke-width="1.5" />
-              <text x="491" y="140" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700">Stage 1: Articulation</text>
+              <text x="491" y="140" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="13" font-weight="700">Stage 1: Articulation</text>
               <text x="491" y="162" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">Frame-Aligned Predictor</text>
               <text x="491" y="181" text-anchor="middle" fill="#75cff9" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Discrete Body Tokens</text>
             </g>
 
             <g id="node-decode" class="arch-node" data-stage="2">
               <rect class="node-box" x="658" y="64" width="178" height="74" rx="12" fill="url(#gradBlueLight)" stroke="#4d789d" stroke-width="1.5" />
-              <text x="747" y="88" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700">Expectation Decoding</text>
+              <text x="747" y="88" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Expectation Decoding</text>
               <text x="747" y="106" text-anchor="middle" fill="#75cff9" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Distribution → Motion</text>
             </g>
 
             <g id="node-s2" class="arch-node" data-stage="3">
               <rect class="node-box" x="658" y="152" width="178" height="76" rx="12" fill="#3b2b21" stroke="#966c46" stroke-width="1.5" />
-              <text x="747" y="176" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700">Stage 2: Root &amp; Shape</text>
+              <text x="747" y="176" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Stage 2: Root &amp; Shape</text>
               <text x="747" y="194" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.2">Root Motion &amp; Body Shape</text>
               <text id="svg-s2-rounds" x="747" y="213" text-anchor="middle" fill="#ffca96" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">3 Refinement Rounds</text>
             </g>
 
             <g id="node-vo" class="arch-node" data-stage="4">
               <rect class="node-box" x="406" y="282" width="194" height="78" rx="12" fill="url(#gradTealLight)" stroke="#40877f" stroke-width="1.5" />
-              <text x="503" y="308" text-anchor="middle" fill="#eff6fc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700">Foreground-Masked VO</text>
+              <text x="503" y="308" text-anchor="middle" fill="#eff6fc" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Foreground-Masked VO</text>
               <text x="503" y="328" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.2">Causal Camera Tracking</text>
-              <text x="503" y="346" text-anchor="middle" fill="#8ce7d7" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">+ Metric Depth Anchoring</text>
+              <text x="503" y="346" text-anchor="middle" fill="#8ce7d7" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">+ Metric Depth Anchoring</text>
             </g>
 
             <g id="node-world" class="arch-node" data-stage="4">
               <rect class="node-box" x="894" y="132" width="208" height="126" rx="14" fill="url(#gradEmeraldLight)" stroke="#4c916e" stroke-width="1.8" />
-              <text x="998" y="158" text-anchor="middle" fill="#c0f0d4" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Causal World Grounding</text>
+              <text x="998" y="158" text-anchor="middle" fill="#c0f0d4" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Causal World Grounding</text>
               <text x="998" y="181" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">1. Image-Plane Alignment</text>
               <text x="998" y="199" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">2. Foot-Contact Calibration</text>
               <text x="998" y="217" text-anchor="middle" fill="#b6c7d7" font-family="Inter, sans-serif" font-size="10.5">3. Camera-to-World Placement</text>
@@ -587,7 +531,7 @@
         <div class="arch-subwidgets">
           <div class="mini-lab">
             <div class="mini-lab-head">
-              <h4>Expectation vs. Hard Decoding</h4>
+              <h3>Expectation vs. Hard Decoding</h3>
               <div class="mini-btn-group">
                 <button class="mini-btn active" data-decode-mode="expectation">Expectation (Ours)</button>
                 <button class="mini-btn" data-decode-mode="argmax">Hard Argmax</button>
@@ -599,7 +543,7 @@
 
           <div class="mini-lab">
             <div class="mini-lab-head">
-              <h4>Confidence-Ranked Commitment</h4>
+              <h3>Confidence-Ranked Commitment</h3>
               <div class="mini-btn-group">
                 <button class="mini-btn active" data-commit-round="1">R1</button>
                 <button class="mini-btn" data-commit-round="2">R2</button>
@@ -621,7 +565,7 @@
       <!-- Paper Fig. 2: Complete Training & Block-Streaming Overview -->
       <figure class="method-figure">
         <div class="figure-stage">
-          <img src="assets/images/method.png" alt="Overview of TokCap two-stage training and block-streaming inference" loading="lazy" />
+          <img src="assets/images/method.png" width="6198" height="2693" alt="Overview of TokCap two-stage training and block-streaming inference" loading="lazy" />
         </div>
         <figcaption class="figure-caption">
           <strong>Overview of TokCap.</strong>
@@ -631,53 +575,46 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 05: Zero-Retraining Multi-Person Extension (Dark Slate)
-       ===================================================================== -->
-  <section id="multiperson" class="section surface-cinema-slate">
+  <section id="multiperson" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <span class="section-overline">05 / ZERO-RETRAINING GENERALIZATION</span>
-          <h2 class="section-heading">Multi-Person World-Grounded Streaming</h2>
+          <span class="eyebrow">05 &nbsp; / &nbsp; Generalization</span>
+          <h2>Multi-person capture</h2>
         </div>
-        <p class="section-lead" style="max-width:680px;">
-          Multiple subjects, one shared world. Frozen TokCap weights with batched motion prediction and a shared camera trajectory.
-        </p>
+        <p>TokCap tracks multiple people in a shared world using a single camera trajectory, with no additional training.</p>
       </div>
 
       <div id="multiperson-grid" class="multiperson-grid"></div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 06: Experiments & Latency–Accuracy Pareto
-       ===================================================================== -->
-  <section id="experiments" class="section surface-cinema-alt">
+  <section id="experiments" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <span class="section-overline">06 / QUANTITATIVE EXPERIMENTS</span>
-          <h2 class="section-heading">Experiments &amp; Runtime</h2>
+          <span class="eyebrow">06 &nbsp; / &nbsp; Results</span>
+          <h2>Experiments &amp; runtime</h2>
         </div>
+        <p>TokCap ranks first on all 11 metrics among the streaming methods compared on 3DPW and EMDB.</p>
       </div>
 
       <!-- Runtime breakdown -->
       <div class="paper-card pareto-panel runtime-only">
         <div class="runtime-bar-wrap">
           <div class="runtime-bar-head">
-            <strong>RTX 4090 Runtime (19.19 ms/f = 52.11 FPS)</strong>
-            <span class="mono runtime-core-tag">Pure Core: 0.74 ms (1,350 FPS)</span>
+            <strong>RTX 4090 · 19.19 ms per frame</strong>
+            <span class="mono runtime-core-tag">Motion core · 0.74 ms (1,350 FPS)</span>
           </div>
           <div class="stacked-bar">
-            <div class="stacked-seg" style="width:39.0%;background:#ff9829;" title="Visual Frontend: 7.49 ms (39.0%)"></div>
+            <div class="stacked-seg" style="width:39.0%;background:#89a7e7;" title="Visual Frontend: 7.49 ms (39.0%)"></div>
             <div class="stacked-seg" style="width:54.9%;background:#28b8f0;" title="Causal Metric VO: 10.53 ms (54.9%)"></div>
-            <div class="stacked-seg" style="width:6.1%;background:#7ad63b;" title="Motion Core (0.74 ms) + SMPL & Geo: 1.17 ms (6.1%)"></div>
+            <div class="stacked-seg" style="width:6.1%;background:#68ead2;" title="Motion Core (0.74 ms) + SMPL & Geo: 1.17 ms (6.1%)"></div>
           </div>
           <div class="runtime-legend">
-            <span><span class="model-dot" style="background:#ff9829;"></span>Visual Frontend 7.49 ms (39.0%)</span>
+            <span><span class="model-dot" style="background:#89a7e7;"></span>Visual Frontend 7.49 ms (39.0%)</span>
             <span><span class="model-dot" style="background:#28b8f0;"></span>Causal Metric VO 10.53 ms (54.9%)</span>
-            <span><span class="model-dot" style="background:#7ad63b;"></span><strong>Core + SMPL &amp; Geo 1.17 ms (6.1%)</strong></span>
+            <span><span class="model-dot" style="background:#68ead2;"></span><strong>Core + SMPL &amp; Geo 1.17 ms (6.1%)</strong></span>
           </div>
         </div>
       </div>
@@ -686,11 +623,11 @@
       <div class="paper-card table-wrap">
         <div class="table-head-bar">
           <div>
-            <h3 class="card-heading">Streaming Local &amp; Global Reconstruction (3DPW &amp; EMDB)</h3>
-            <p class="table-sub">Green bold = <strong class="table-best">#1 Best (TokCap sweeps 11/11)</strong> | Blue underlined = <strong class="table-second">#2 Second-Best</strong> among streaming methods. Click headers to sort.</p>
+            <h3 class="card-heading">Streaming reconstruction on 3DPW and EMDB</h3>
+            <p class="table-sub"><strong class="table-best">Best</strong> &nbsp; / &nbsp; <strong class="table-second">Second best</strong> &nbsp; · &nbsp; Select a column to sort.</p>
           </div>
         </div>
-        <div class="table-scroll">
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable benchmark table">
           <table id="sota-table" class="sota-table">
             <thead>
               <tr>
@@ -716,46 +653,45 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       Section 07: BibTeX & High-Contrast Editorial Footer
-       ===================================================================== -->
-  <section id="bibtex" class="section surface-cinema-alt section-bibtex">
+  <section id="bibtex" class="section">
     <div class="container">
-      <div class="section-header-editorial dark">
+      <div class="section-head">
         <div>
-          <span class="section-overline">07 / CITATION</span>
-          <h2 class="section-heading">BibTeX</h2>
+          <span class="eyebrow">07 &nbsp; / &nbsp; Citation</span>
+          <h2>Paper &amp; resources</h2>
         </div>
       </div>
-
-      <div class="paper-card bibtex-box">
-        <button id="copy-bibtex-btn" class="copy-btn">Copy BibTeX</button>
-        <pre id="bibtex-code" style="min-height:76px;">% Coming soon</pre>
+      <div class="resources">
+        <a href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer">Source code <span>GitHub ↗</span></a>
+        <div>arXiv <span>Coming soon</span></div>
+        <div id="project-film">Project film <span>Coming soon</span></div>
+        <div>BibTeX <span>Coming soon</span></div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand-block">
-        <div class="footer-wordmark">
+        <div class="wordmark">
           <img class="tokcap-footer-mark" src="assets/brand/tokcap-mark.svg" width="30" height="32" alt="" />
           <span>TokCap</span>
         </div>
       </div>
       <div class="footer-links">
         <a href="#top">Back to Top ↑</a>
-        <a href="#studio-3d">3DGS Studio</a>
+        <a href="#studio-3d">3D Studio</a>
         <a href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/data.js?v=sig1"></script>
-  <script src="assets/js/arch_anim.js?v=local5"></script>
-  <script src="assets/js/main.js?v=local5"></script>
-  <script type="module" src="assets/js/viewer3d.js?v=local5"></script>
-  <script src="assets/js/film-redesign.js?v=2" defer></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/arch_anim.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/viewer3d.js"></script>
+  <script type="module" src="assets/js/motion.js"></script>
 </body>
 </html>

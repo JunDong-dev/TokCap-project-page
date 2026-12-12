@@ -1,71 +1,15 @@
-/* ==========================================================================
-   TokCap Project Page — Interactive Controllers (SIGGRAPH Edition)
-   Project Film Chapter Jumps,
-   Chunk-Size Pareto Explorer, Sortable SOTA Table, Multi-Person & BibTeX.
-   ========================================================================== */
-
-(function () {
+// Page navigation, media and experiment controls.
+(() => {
   const DATA = window.TOKCAP_DATA;
-  if (!DATA) return;
-
   let sortCol = null;
   let sortAsc = true;
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+  const dialog = $('#media-dialog');
+  const video = $('#demo');
+  const zoom = $('#figure-zoom');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function init() {
-    initNavbarScroll();
-    initProjectFilmChapters();
-    initSotaTable();
-    initMultiPerson();
-    initBibTeX();
-    initNavHighlight();
-  }
-
-  /* ------------------------------------------------------------------------
-     0. Navbar Frosted State on Scroll
-     ------------------------------------------------------------------------ */
-  function initNavbarScroll() {
-    const nav = document.getElementById('site-nav');
-    if (!nav) return;
-    const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ------------------------------------------------------------------------
-     2. SIGGRAPH Project Film Chapter Jump Controls
-     ------------------------------------------------------------------------ */
-  function initProjectFilmChapters() {
-    const video = document.getElementById('project-film-video');
-    const btns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
-    if (!video || !btns.length) return;
-
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sec = parseFloat(btn.dataset.seek);
-        if (!isNaN(sec)) {
-          video.currentTime = sec;
-          video.play().catch(() => {});
-          btns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-        }
-      });
-    });
-
-    video.addEventListener('timeupdate', () => {
-      const t = video.currentTime;
-      let activeBtn = btns[0];
-      for (const b of btns) {
-        if (t >= parseFloat(b.dataset.seek) - 0.25) activeBtn = b;
-      }
-      btns.forEach(b => b.classList.toggle('active', b === activeBtn));
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Sortable Table 1 Streaming SOTA
-     ------------------------------------------------------------------------ */
   function initSotaTable() {
     const tbody = document.getElementById('sota-tbody');
     if (!tbody) return;
@@ -74,23 +18,24 @@
     const higherBetter = { fps: true };
 
     const ranks = {};
-    cols.forEach(c => {
-      const vals = DATA.sotaStreaming.map(r => r[c]).filter(v => v !== null);
-      const sorted = [...new Set(vals)].sort((a, b) => higherBetter[c] ? b - a : a - b);
+    cols.forEach((c) => {
+      const vals = DATA.sotaStreaming.map((r) => r[c]).filter((v) => v !== null);
+      const sorted = [...new Set(vals)].sort((a, b) => (higherBetter[c] ? b - a : a - b));
       ranks[c] = { best: sorted[0], second: sorted[1] };
     });
 
     function renderRows(rows) {
-      tbody.innerHTML = rows.map(r => {
-        const cell = (c, decimals = 1) => {
-          const v = r[c];
-          if (v === null || v === undefined) return '<td class="mono" style="color:#94a3b8;">--</td>';
-          const txt = r.ours ? v.toFixed(2) : v.toFixed(decimals);
-          if (v === ranks[c].best) return `<td class="best-val">${txt}</td>`;
-          if (v === ranks[c].second) return `<td class="second-val">${txt}</td>`;
-          return `<td class="mono">${txt}</td>`;
-        };
-        return `
+      tbody.innerHTML = rows
+        .map((r) => {
+          const cell = (c, decimals = 1) => {
+            const v = r[c];
+            if (v === null || v === undefined) return '<td class="mono" style="color:#94a3b8;">--</td>';
+            const txt = r.ours ? v.toFixed(2) : v.toFixed(decimals);
+            if (v === ranks[c].best) return `<td class="best-val">${txt}</td>`;
+            if (v === ranks[c].second) return `<td class="second-val">${txt}</td>`;
+            return `<td class="mono">${txt}</td>`;
+          };
+          return `
           <tr class="${r.ours ? 'tokcap-row' : ''}">
             <td>${r.method}</td>
             ${cell('pa3', 1)}${cell('mp3', 1)}${cell('pve3', 1)}${cell('acc3', 1)}
@@ -100,11 +45,15 @@
             <td class="mono" style="color:var(--ink-light-muted);">${r.gpu}</td>
           </tr>
         `;
-      }).join('');
+        })
+        .join('');
     }
 
-    document.querySelectorAll('#sota-table thead th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
+    document.querySelectorAll('#sota-table thead th[data-sort]').forEach((th) => {
+      const trigger = document.createElement('button');
+      trigger.textContent = th.textContent;
+      th.replaceChildren(trigger);
+      trigger.addEventListener('click', () => {
         const col = th.dataset.sort;
         if (sortCol === col) {
           sortAsc = !sortAsc;
@@ -112,8 +61,11 @@
           sortCol = col;
           sortAsc = !higherBetter[col];
         }
+        th.parentElement.querySelector('[aria-sort]')?.removeAttribute('aria-sort');
+        th.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
         const sorted = [...DATA.sotaStreaming].sort((a, b) => {
-          const va = a[col], vb = b[col];
+          const va = a[col],
+            vb = b[col];
           if (va === null && vb === null) return 0;
           if (va === null) return 1;
           if (vb === null) return -1;
@@ -126,68 +78,147 @@
     renderRows(DATA.sotaStreaming);
   }
 
-  /* ------------------------------------------------------------------------
-     5. Multi-Person Zero-Retraining Showcase (Tri-Color Rules, Uncropped)
-     ------------------------------------------------------------------------ */
-  function initMultiPerson() {
-    const grid = document.getElementById('multiperson-grid');
-    if (!grid) return;
-    grid.innerHTML = DATA.multiPerson.map((item, idx) => `
-      <div class="mp-card mp-accent-${idx % 3}">
-        <video src="${item.video}" autoplay loop muted playsinline controls></video>
-        <div class="mp-body">
-          <h4>${item.title}</h4>
-          <span class="win-chip">${item.tag}</span>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  /* ------------------------------------------------------------------------
-     6. BibTeX Copy & Scrollspy
-     ------------------------------------------------------------------------ */
-  function initBibTeX() {
-    const btn = document.getElementById('copy-bibtex-btn');
-    const code = document.getElementById('bibtex-code');
-    if (!btn || !code) return;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
-      } catch {
-        btn.textContent = 'Select & Copy';
+  function initNavigation() {
+    const toggle = $('.mobile-toggle');
+    const links = $$('.nav-links a');
+    const sections = links.map((a) => $(a.hash));
+    function setMenu(open) {
+      toggle.setAttribute('aria-expanded', open);
+      $('.nav-links').classList.toggle('open', open);
+    }
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.mobile-toggle')) setMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
       }
     });
+    let previous;
+    function highlight() {
+      const index =
+        Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1
+          ? links.length - 1
+          : sections.findLastIndex((el) => el.getBoundingClientRect().top <= 150);
+      if (previous === index) return;
+      previous = index;
+      links.forEach((a, i) => {
+        a.classList.toggle('active', i === index);
+        if (index === i) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', highlight, { passive: true });
+    highlight();
   }
 
-  function initNavHighlight() {
-    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    const onScroll = () => {
-      const y = window.scrollY + 140;
-      let current = sections[0];
-      for (const sec of sections) {
-        if (sec.offsetTop <= y) current = sec;
-      }
-      links.forEach(a => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+  function openVideo(source, title) {
+    $('#media-title').textContent = title;
+    zoom.hidden = true;
+    video.hidden = false;
+    video.src = source.src;
+    video.poster = source.poster;
+    dialog.showModal();
+    video.play().catch(() => {}); // Native controls remain available for manual play.
+  }
+
+  function initMedia() {
+    $('#close-media').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      zoom.classList.remove('zoomed');
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    $$('.figure-stage img').forEach((img) => {
+      const enlarge = document.createElement('button');
+      enlarge.className = 'enlarge';
+      enlarge.setAttribute('aria-label', 'Enlarge ' + img.alt);
+      img.after(enlarge);
+      enlarge.addEventListener('click', () => {
+        $('#media-title').textContent = img.alt;
+        video.hidden = true;
+        zoom.hidden = false;
+        zoom.firstElementChild.src = img.src;
+        zoom.firstElementChild.alt = img.alt;
+        dialog.showModal();
+      });
+    });
+    zoom.addEventListener('click', () => zoom.classList.toggle('zoomed'));
+  }
+
+  function initGallery() {
+    const cards = $$('.comparison-card');
+    let start = 0;
+    const mobile = matchMedia('(max-width: 780px)');
+    function show(direction = 0) {
+      const count = mobile.matches ? 1 : 3;
+      start = (Math.floor(start / count) * count + count * direction + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        card.hidden = i < start || i >= start + count;
+        const clip = card.querySelector('video');
+        if (!card.hidden && !clip.poster) clip.poster = clip.dataset.poster;
+      });
+      $('#gallery-index').textContent =
+        start + 1 + (count > 1 ? '–' + (start + count) : '') + ' / ' + cards.length;
+    }
+    $('#previous').addEventListener('click', () => show(-1));
+    $('#next').addEventListener('click', () => show(1));
+    mobile.addEventListener('change', () => show());
+    cards.forEach((card) => {
+      const clip = card.querySelector('video');
+      const play = card.querySelector('.comparison-play');
+      clip.controls = false;
+      play.hidden = false;
+      play.addEventListener('click', () => openVideo(clip, card.querySelector('h3').textContent));
+    });
+    show();
+  }
+
+  function initMultiPerson() {
+    const grid = $('#multiperson-grid');
+    const player = document.createElement('video');
+    player.controls = true;
+    player.playsInline = player.loop = player.muted = true;
+    player.preload = 'none';
+    const list = document.createElement('div');
+    list.className = 'mp-list';
+    grid.append(player, list);
+    const select = (i, play) => {
+      const item = DATA.multiPerson[i];
+      Array.from(list.children).forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+      player.src = item.video;
+      player.setAttribute('aria-label', item.title);
+      if (play) player.play().catch(() => {});
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    DATA.multiPerson.forEach((item, i) => {
+      const button = document.createElement('button');
+      button.innerHTML = `<strong>${item.title}</strong><span>${item.tag.replace(' | ', ' · ')}</span>`;
+      button.addEventListener('click', () => select(i, true));
+      list.append(button);
+    });
+    let resume = !reducedMotion.matches;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!player.hasAttribute('src')) {
+          player.preload = 'auto';
+          select(0, resume);
+        } else if (resume) player.play().catch(() => {});
+      } else if (player.hasAttribute('src')) {
+        resume = !player.paused;
+        player.pause();
+      }
+    }).observe(grid);
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  initNavigation();
+  initMedia();
+  initGallery();
+  initMultiPerson();
+  initSotaTable();
 })();
-
-document.querySelectorAll(".comparison-media").forEach((media) => {
-  const video = media.querySelector("video");
-  const button = media.querySelector(".comparison-play");
-  video.controls = false;
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    video.controls = true;
-    video.focus();
-    button.hidden = true;
-    video.play().catch(() => {});
-  });
-});

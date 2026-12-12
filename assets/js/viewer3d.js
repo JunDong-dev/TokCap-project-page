@@ -198,7 +198,18 @@ class TokCap3DStudio {
     this.sourceFps = 30;
 
     // Playback state
-    this.playing = true;
+    this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.inView = false;
+    const sync = () => {
+      this.inView = this.isIntersecting && !document.hidden && !document.querySelector('dialog[open]');
+      this.updatePlayback();
+    };
+    new IntersectionObserver(([entry]) => {
+      this.isIntersecting = entry.isIntersecting;
+      sync();
+    }).observe(this.container.parentElement);
+    document.addEventListener('visibilitychange',sync);
+    new MutationObserver(sync).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
     this.speed = 1.0;
     this.playhead = 0.0;
     this.lastTime = performance.now();
@@ -331,7 +342,7 @@ class TokCap3DStudio {
 
   async loadBootstrap() {
     try {
-      this.setLoading(true, 'Loading watertight SMPL topology & cleaned 3DGS manifest...');
+      this.setLoading(true, 'Preparing the 3D viewer…');
       const [topoRes, manRes] = await Promise.all([
         fetch('assets/3d/smpl_topology.json?v=sig2'),
         fetch('assets/3d/manifest.json?v=local2')
@@ -743,7 +754,7 @@ class TokCap3DStudio {
   async loadSequence(seqId) {
     const request = ++this.sequenceRequest;
     if (this.sourceVideo) this.sourceVideo.pause();
-    this.setLoading(true, `Streaming cleaned 3DGS scene & SMPL meshes (${seqId})...`);
+    this.setLoading(true, `Loading scene and motion data…`);
     try {
       const item = this.manifest.find(entry => entry.id === seqId);
       const assetBase = item?.asset_base || `assets/3d/${seqId}`;
@@ -1283,7 +1294,7 @@ class TokCap3DStudio {
     const video = this.sourceVideo;
     if (video && video.readyState >= HTMLMediaElement.HAVE_METADATA) {
       video.playbackRate = this.speed;
-      if (this.playing) video.play().catch(() => {});
+      if (this.playing && this.inView) video.play().catch(() => {});
       else video.pause();
     }
     const button = document.getElementById('play-btn-3d');
@@ -1423,6 +1434,7 @@ class TokCap3DStudio {
 
   animate() {
     requestAnimationFrame(() => this.animate());
+    if (!this.inView) return;
     const now = performance.now();
     const dt = Math.min(0.1, (now - this.lastTime) / 1000);
     this.lastTime = now;
@@ -1458,8 +1470,18 @@ class TokCap3DStudio {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.getElementById('viewer3d-canvas')) {
+// Avoid loading the full scene and video until the studio approaches the viewport.
+const studio = document.getElementById('studio-3d');
+const observer = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  try {
     window.tokcap3D = new TokCap3DStudio();
+  } catch (error) {
+    console.warn('3D replay unavailable.', error);
+    document.querySelector('#viewer-loading').textContent = 'Interactive replay requires WebGL. The comparison videos above are still available.';
+    studio.querySelector('.studio-controls').hidden = true;
+    studio.querySelector('.hud-bottom-left').hidden = true;
   }
-});
+}, {rootMargin:'240px 0px'});
+observer.observe(studio);

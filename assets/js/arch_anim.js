@@ -61,7 +61,8 @@
   ];
 
   let activeStage = 0;
-  let autoCycle = true;
+  let autoCycle = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let onScreen = false;
   let decodeMode = 'expectation';
   let arStep = 0;
   let commitRound = 1;
@@ -73,6 +74,10 @@
     renderFSQWidget();
     renderStage2Widget();
     applyStage(0);
+    updatePlayToggleUI();
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    }).observe(document.getElementById('arch-studio-panel'));
 
     document.querySelectorAll('.stage-pill').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -112,6 +117,8 @@
 
     document.querySelectorAll('[data-commit-round]').forEach(btn => {
       btn.addEventListener('click', () => {
+        autoCycle = false;
+        updatePlayToggleUI();
         commitRound = parseInt(btn.dataset.commitRound, 10);
         updateRoundButtons();
         renderStage2Widget();
@@ -119,12 +126,13 @@
     });
 
     setInterval(() => {
+      if (!autoCycle || !onScreen) return;
       arStep = (arStep + 1) % 8;
       highlightARAxis(arStep);
     }, 650);
 
     setInterval(() => {
-      if (autoCycle) {
+      if (autoCycle && onScreen) {
         activeStage = (activeStage + 1) % STAGES.length;
         applyStage(activeStage);
         commitRound = (commitRound % 3) + 1;
@@ -137,7 +145,7 @@
   function updatePlayToggleUI() {
     const playBtn = document.getElementById('arch-play-toggle');
     const wrap = document.getElementById('arch-studio-panel');
-    if (playBtn) playBtn.textContent = autoCycle ? '❚❚ Auto Flow' : '▶ Resume Flow';
+    if (playBtn) playBtn.textContent = autoCycle ? 'Pause flow' : 'Play flow';
     if (wrap) wrap.classList.toggle('arch-paused', !autoCycle);
   }
 
@@ -153,6 +161,14 @@
     document.querySelectorAll('.flow-line').forEach(l => {
       l.classList.toggle('active-flow', st.flows.includes(l.id));
     });
+    // Keep the active step visible on narrow screens without scrolling the page.
+    const diagram = document.querySelector('.arch-canvas-wrap');
+    const target = document.getElementById(['node-frontend','node-s1','node-decode','node-s2','node-world'][idx]);
+    if (diagram.scrollWidth > diagram.clientWidth) {
+      const box = target.getBoundingClientRect();
+      const center = box.left + box.width / 2 - diagram.getBoundingClientRect().left;
+      diagram.scrollBy({left: center - diagram.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
     const banner = document.getElementById('arch-detail-banner');
     if (banner) banner.innerHTML = st.desc;
   }
