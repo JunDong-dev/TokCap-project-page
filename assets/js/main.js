@@ -114,21 +114,38 @@
     highlight();
   }
 
-  function openVideo(source, title) {
+  function openVideo(source, title, isFilm = false) {
     $('#media-title').textContent = title;
     zoom.hidden = true;
     video.hidden = false;
-    video.src = source.src;
+    video.classList.toggle('project-film', isFilm);
+    video.muted = !isFilm;
+    video.loop = !isFilm;
     video.poster = source.poster;
+    video.src = source.src;
     dialog.showModal();
     video.play().catch(() => {}); // Native controls remain available for manual play.
   }
 
   function initMedia() {
+    if (typeof dialog.showModal === 'function') {
+      $$('[data-project-film]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openVideo(
+            { src: link.href, poster: 'assets/videos/tokcap-film-v15.jpg' },
+            'TokCap · Project film',
+            true
+          );
+        });
+      });
+    }
     $('#close-media').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       video.pause();
       video.removeAttribute('src');
+      video.removeAttribute('poster');
       video.load();
       zoom.classList.remove('zoomed');
     });

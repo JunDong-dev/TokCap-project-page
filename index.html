@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#080b10" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=film15" />
   <link rel="stylesheet" href="assets/css/studio.css" />
   <script type="importmap">
     {
@@ -67,7 +67,7 @@
           </details>
           <div class="hero-actions">
             <a href="#studio-3d" class="btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Explore 3D Studio</a>
-            <button type="button" class="btn" id="watch-video" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><span class="video-label">Watch Video <small>Coming soon</small></span></button>
+            <a class="btn" id="watch-video" href="assets/videos/tokcap-film-v15.mp4" data-project-film aria-haspopup="dialog" aria-controls="media-dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><span class="video-label">Watch Video <small>4:59</small></span></a>
           </div>
         </div>
         <figure class="motion" aria-label="TokCap motion reconstruction">
@@ -90,7 +90,7 @@
     </header>
     <dialog id="media-dialog" aria-labelledby="media-title">
       <div class="dialog-head"><h2 id="media-title">TokCap demo</h2><button aria-label="Close" id="close-media"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <video id="demo" controls playsinline muted loop preload="none"></video>
+      <video id="demo" controls playsinline preload="none" aria-labelledby="media-title"></video>
       <div id="figure-zoom" hidden><img alt="" /></div>
     </dialog>
 
@@ -664,7 +664,7 @@
       <div class="resources">
         <a href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer">Source code <span>GitHub ↗</span></a>
         <div>arXiv <span>Coming soon</span></div>
-        <div id="project-film">Project film <span>Coming soon</span></div>
+        <a id="project-film" href="assets/videos/tokcap-film-v15.mp4" data-project-film aria-haspopup="dialog" aria-controls="media-dialog">Project film <span>Watch · 4:59</span></a>
         <div>BibTeX <span>Coming soon</span></div>
       </div>
     </div>
@@ -690,7 +690,7 @@
   <!-- Scripts -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/arch_anim.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=film15"></script>
   <script type="module" src="assets/js/viewer3d.js"></script>
   <script type="module" src="assets/js/motion.js"></script>
 </body>

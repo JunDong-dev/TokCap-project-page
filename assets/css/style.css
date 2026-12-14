@@ -620,6 +620,11 @@ dialog::backdrop {
 #close-media:hover {
   background: var(--raised);
 }
+dialog video.project-film {
+  width: min(calc(94vw - 2px), 1446px, 138.66dvh, calc((94dvh - 68px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
 dialog video {
   max-width: min(94vw, 1446px);
   max-height: 78dvh;
