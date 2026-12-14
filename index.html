@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#080b10" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css?v=film15" />
+  <link rel="stylesheet" href="assets/css/style.css?v=film15-inline" />
   <link rel="stylesheet" href="assets/css/studio.css" />
   <script type="importmap">
     {
@@ -28,6 +28,7 @@
     <div class="container nav-inner">
       <a class="wordmark" href="#top"><img src="assets/brand/tokcap-mark.svg" width="34" height="36" alt="" />TokCap</a>
       <div class="nav-links" id="nav-links">
+        <a href="#project-film">Film</a>
         <a href="#comparisons">Comparisons</a>
         <a href="#studio-3d">3D Studio</a>
         <a href="#overview">Overview</a>
@@ -67,7 +68,7 @@
           </details>
           <div class="hero-actions">
             <a href="#studio-3d" class="btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Explore 3D Studio</a>
-            <a class="btn" id="watch-video" href="assets/videos/tokcap-film-v15.mp4" data-project-film aria-haspopup="dialog" aria-controls="media-dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><span class="video-label">Watch Video <small>4:59</small></span></a>
+            <a class="btn" id="watch-video" href="#project-film" data-play-film><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5 19 12 6.5 19.5Z" fill="currentColor" stroke-width="1"/></svg><span class="video-label">Watch Video <small>4:59</small></span></a>
           </div>
         </div>
         <figure class="motion" aria-label="TokCap motion reconstruction">
@@ -90,15 +91,37 @@
     </header>
     <dialog id="media-dialog" aria-labelledby="media-title">
       <div class="dialog-head"><h2 id="media-title">TokCap demo</h2><button aria-label="Close" id="close-media"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <video id="demo" controls playsinline preload="none" aria-labelledby="media-title"></video>
+      <video id="demo" controls playsinline muted loop preload="none" aria-labelledby="media-title"></video>
       <div id="figure-zoom" hidden><img alt="" /></div>
     </dialog>
+
+  <section id="project-film" class="section" aria-labelledby="film-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 &nbsp; / &nbsp; Video</span>
+          <h2 id="film-title">Project film</h2>
+        </div>
+      </div>
+      <div class="film-stage">
+        <video id="film-player" controls playsinline preload="none" width="1920" height="1080"
+               poster="assets/videos/tokcap-film-v15.jpg?v=inline" src="assets/videos/tokcap-film-v15.mp4"
+               aria-label="TokCap project film">
+          <a href="assets/videos/tokcap-film-v15.mp4">Watch the TokCap project film</a>
+        </video>
+        <button class="film-play" type="button" aria-label="Play project film, 4 minutes 59 seconds" aria-controls="film-player" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+          <span aria-hidden="true">4:59</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <section id="comparisons" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 &nbsp; / &nbsp; Video results</span>
+          <span class="eyebrow">02 &nbsp; / &nbsp; Video results</span>
           <h2>Motion comparisons</h2>
         </div>
         <div class="gallery-controls">
@@ -206,7 +229,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">02 &nbsp; / &nbsp; 3D Studio</span>
+          <span class="eyebrow">03 &nbsp; / &nbsp; 3D Studio</span>
           <h2>Interactive 3D replay</h2>
         </div>
         <p>Compare TokCap with two other methods and ground truth in a 3D Gaussian scene synchronized with the input video.</p>
@@ -329,7 +352,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 &nbsp; / &nbsp; Overview</span>
+          <span class="eyebrow">04 &nbsp; / &nbsp; Overview</span>
           <h2>All-in-Tokens</h2>
         </div>
 
@@ -376,7 +399,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 &nbsp; / &nbsp; Method</span>
+          <span class="eyebrow">05 &nbsp; / &nbsp; Method</span>
           <h2>How TokCap works</h2>
         </div>
 
@@ -579,7 +602,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">05 &nbsp; / &nbsp; Generalization</span>
+          <span class="eyebrow">06 &nbsp; / &nbsp; Generalization</span>
           <h2>Multi-person capture</h2>
         </div>
         <p>TokCap tracks multiple people in a shared world using a single camera trajectory, with no additional training.</p>
@@ -593,7 +616,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">06 &nbsp; / &nbsp; Results</span>
+          <span class="eyebrow">07 &nbsp; / &nbsp; Results</span>
           <h2>Experiments &amp; runtime</h2>
         </div>
         <p>TokCap ranks first on all 11 metrics among the streaming methods compared on 3DPW and EMDB.</p>
@@ -657,14 +680,14 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">07 &nbsp; / &nbsp; Citation</span>
+          <span class="eyebrow">08 &nbsp; / &nbsp; Citation</span>
           <h2>Paper &amp; resources</h2>
         </div>
       </div>
       <div class="resources">
         <a href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer">Source code <span>GitHub ↗</span></a>
         <div>arXiv <span>Coming soon</span></div>
-        <a id="project-film" href="assets/videos/tokcap-film-v15.mp4" data-project-film aria-haspopup="dialog" aria-controls="media-dialog">Project film <span>Watch · 4:59</span></a>
+        <a href="#project-film" data-play-film>Project film <span>Watch · 4:59</span></a>
         <div>BibTeX <span>Coming soon</span></div>
       </div>
     </div>
@@ -690,7 +713,7 @@
   <!-- Scripts -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/arch_anim.js"></script>
-  <script src="assets/js/main.js?v=film15"></script>
+  <script src="assets/js/main.js?v=film15-inline"></script>
   <script type="module" src="assets/js/viewer3d.js"></script>
   <script type="module" src="assets/js/motion.js"></script>
 </body>

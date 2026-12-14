@@ -7,6 +7,7 @@
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
   const dialog = $('#media-dialog');
   const video = $('#demo');
+  const film = $('#film-player');
   const zoom = $('#figure-zoom');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -114,33 +115,43 @@
     highlight();
   }
 
-  function openVideo(source, title, isFilm = false) {
+  function openVideo(source, title) {
+    film.pause();
     $('#media-title').textContent = title;
     zoom.hidden = true;
     video.hidden = false;
-    video.classList.toggle('project-film', isFilm);
-    video.muted = !isFilm;
-    video.loop = !isFilm;
     video.poster = source.poster;
     video.src = source.src;
     dialog.showModal();
     video.play().catch(() => {}); // Native controls remain available for manual play.
   }
 
-  function initMedia() {
-    if (typeof dialog.showModal === 'function') {
-      $$('[data-project-film]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          openVideo(
-            { src: link.href, poster: 'assets/videos/tokcap-film-v15.jpg' },
-            'TokCap · Project film',
-            true
-          );
-        });
-      });
+  function initFilm() {
+    const play = $('.film-play');
+    film.controls = false;
+    play.hidden = false;
+
+    function playFilm() {
+      play.hidden = true;
+      film.controls = true;
+      film.focus({ preventScroll: true });
+      film.play().catch(() => {}); // Leave native controls available if playback needs a second tap.
     }
+
+    play.addEventListener('click', () => {
+      film.scrollIntoView({ block: 'nearest' });
+      playFilm();
+    });
+    $$('[data-play-film]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+          playFilm();
+        }
+      });
+    });
+  }
+
+  function initMedia() {
     $('#close-media').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       video.pause();
@@ -234,6 +245,7 @@
   }
 
   initNavigation();
+  initFilm();
   initMedia();
   initGallery();
   initMultiPerson();

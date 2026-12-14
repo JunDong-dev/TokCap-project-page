@@ -149,7 +149,7 @@ summary,
   margin-left: -3px;
 }
 .nav-links {
-  gap: clamp(18px, 2.25vw, 36px);
+  gap: clamp(16px, 1.85vw, 32px);
 }
 .nav-links a,
 .repo-link,
@@ -488,6 +488,84 @@ h2 {
   color: var(--muted);
   line-height: 1.6;
 }
+/* Project film */
+#project-film {
+  scroll-margin-top: calc(24px - var(--space));
+}
+#project-film .container {
+  max-width: clamp(810px, calc((100svh - var(--nav) - 168px) * 16 / 9), 1240px);
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #project-film .section-head {
+    margin-bottom: 12px;
+  }
+  #project-film .section-head > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #film-title {
+    margin-top: 0;
+    font-size: 22px;
+  }
+  #project-film .container {
+    max-width: calc((100svh - var(--nav) - 80px) * 16 / 9);
+  }
+}
+.film-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+#film-player {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - var(--nav) - 24px);
+  scroll-margin-block: 12px;
+}
+#film-player:fullscreen {
+  max-height: none;
+  height: 100%;
+}
+.film-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.film-play svg {
+  width: clamp(54px, 5.7vw, 82px);
+  aspect-ratio: 1;
+  padding: clamp(14px, 1.55vw, 22px);
+  border-radius: 50%;
+  background: var(--mint);
+  color: #072721;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.film-play:hover svg,
+.film-play:focus-visible svg {
+  transform: scale(1.07);
+  background: #96f6e6;
+}
+.film-play:focus-visible,
+#film-player:focus-visible {
+  outline-offset: -4px;
+}
+.film-play span {
+  position: absolute;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #080b10bf;
+  font: 500 13px/1.4 var(--mono);
+}
+
 .gallery-controls {
   gap: 10px;
 }
@@ -619,11 +697,6 @@ dialog::backdrop {
 }
 #close-media:hover {
   background: var(--raised);
-}
-dialog video.project-film {
-  width: min(calc(94vw - 2px), 1446px, 138.66dvh, calc((94dvh - 68px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  background: #000;
 }
 dialog video {
   max-width: min(94vw, 1446px);
