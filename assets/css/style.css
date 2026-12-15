@@ -256,6 +256,13 @@ summary,
 .hero-authors span {
   white-space: nowrap;
 }
+.hero-authors a:hover,
+.hero-authors a:focus-visible {
+  color: var(--mint);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
 sup {
   font-size: 0.68em;
   color: var(--mint);
