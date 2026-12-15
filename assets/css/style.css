@@ -187,7 +187,6 @@ summary,
 .repo-link svg:last-child {
   color: var(--muted);
 }
-.arxiv-link[aria-disabled='true'],
 .btn:disabled {
   color: var(--soft);
   border-color: var(--rule);
@@ -981,6 +980,52 @@ tr:hover td {
 .resources a span,
 .resources a:hover {
   color: var(--mint);
+}
+.citation-panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding-inline: clamp(14px, 2vw, 24px);
+}
+.citation-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--mint);
+}
+.citation-tools h3 {
+  margin-right: auto;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 550;
+}
+.citation-tools button {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  min-width: 76px;
+  padding: 6px 10px;
+}
+.citation-tools a:hover,
+.citation-tools button:hover {
+  color: var(--text);
+}
+.citation-tools button:hover {
+  background: var(--raised);
+}
+.citation-panel pre {
+  margin: 0;
+  padding-block: 18px;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  color: var(--soft);
+  font: 400 clamp(12px, 1vw, 14px)/1.65 var(--mono);
+}
+.citation-panel code {
+  font: inherit;
 }
 .site-footer {
   border-top: 1px solid var(--rule);
