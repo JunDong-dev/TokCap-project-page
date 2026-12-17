@@ -260,9 +260,9 @@ class TokCap3DStudio {
     this.scene = new THREE.Scene();
     this.bgColor = new THREE.Color(0x0f161f);
     this.scene.background = this.bgColor;
-    this.scene.fog = new THREE.FogExp2(0x0f161f, 0.011);
+    this.scene.fog = new THREE.FogExp2(0x0f161f, 0.0085);
 
-    this.camera = new THREE.PerspectiveCamera(42, w / h, 0.05, 260);
+    this.camera = new THREE.PerspectiveCamera(42, w / h, 0.05, 320);
     this.camera.position.set(8, 6, 10);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -279,7 +279,7 @@ class TokCap3DStudio {
     this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.07;
-    this.controls.maxDistance = 65;
+    this.controls.maxDistance = 110;
     this.controls.minDistance = 1.1;
 
     this.controls.addEventListener('start', () => {
@@ -345,7 +345,7 @@ class TokCap3DStudio {
       this.setLoading(true, 'Preparing the 3D viewer…');
       const [topoRes, manRes] = await Promise.all([
         fetch('assets/3d/smpl_topology.json?v=sig2'),
-        fetch('assets/3d/manifest.json?v=local2')
+        fetch('assets/3d/manifest.json?v=skate1')
       ]);
       this.topology = await topoRes.json();
       this.manifest = await manRes.json();
@@ -974,32 +974,48 @@ class TokCap3DStudio {
     const cz = (bmin[2] + bmax[2]) * 0.5;
     const span = Math.max(5.8, Math.hypot(bmax[0] - bmin[0], bmax[1] - bmin[1], bmax[2] - bmin[2]));
 
+    const id = meta.id || '';
+    const isLongStreet = id.includes('P8_64');
+
     if (mode === 'overview') {
-      const p0 = this.getPelvisAt(0, 'ours');
-      const tx = cx * 0.68 + p0[0] * 0.32;
-      const ty = cy * 0.68 + p0[1] * 0.32 - 0.15;
-      const tz = cz * 0.68 + p0[2] * 0.32;
-      const d = Math.min(span * 0.52, 9.6);
-      this.controls.target.set(tx, ty, tz);
-      // Curated hero overview azimuth per sequence so stairs & actor always face the camera cleanly
-      const id = meta.id || '';
-      if (id.includes('P3_30')) {
-        this.camera.position.set(tx + d * 0.95, ty + d * 0.72, tz + d * 0.45);
-      } else if (id.includes('P7_56')) {
-        this.camera.position.set(tx + d * 0.62, ty + d * 0.64, tz + d * 0.92);
-      } else if (id.includes('P7_58')) {
-        this.camera.position.set(tx + d * 0.48, ty + d * 0.52, tz + d * 0.96);
+      if (isLongStreet) {
+        // Wide hero 3/4 view from the open street side (-X) fitting the entire 60 m trajectory
+        const d = span * 0.94;
+        this.controls.target.set(cx + 0.6, cy + 0.1, cz);
+        this.camera.position.set(cx - d * 0.88, cy + d * 0.54, cz - d * 0.24);
       } else {
-        this.camera.position.set(tx + d * 0.84, ty + d * 0.58, tz + d * 0.86);
+        const p0 = this.getPelvisAt(0, 'ours');
+        const tx = cx * 0.68 + p0[0] * 0.32;
+        const ty = cy * 0.68 + p0[1] * 0.32 - 0.15;
+        const tz = cz * 0.68 + p0[2] * 0.32;
+        const d = Math.min(span * 0.52, 9.6);
+        this.controls.target.set(tx, ty, tz);
+        // Curated hero overview azimuth per sequence so stairs & actor always face the camera cleanly
+        if (id.includes('P3_30')) {
+          this.camera.position.set(tx + d * 0.95, ty + d * 0.72, tz + d * 0.45);
+        } else if (id.includes('P7_56')) {
+          this.camera.position.set(tx + d * 0.62, ty + d * 0.64, tz + d * 0.92);
+        } else if (id.includes('P7_58')) {
+          this.camera.position.set(tx + d * 0.48, ty + d * 0.52, tz + d * 0.96);
+        } else {
+          this.camera.position.set(tx + d * 0.84, ty + d * 0.58, tz + d * 0.86);
+        }
       }
     } else if (mode === 'top') {
       this.controls.target.set(cx, cy, cz);
-      this.camera.position.set(cx, cy + span * 1.18, cz + 0.01);
+      if (isLongStreet) {
+        // Orient the 60 m street horizontally across the widescreen canvas with clean margins
+        this.camera.position.set(cx - 0.01, cy + span * 1.48, cz);
+      } else {
+        this.camera.position.set(cx, cy + span * 1.18, cz + 0.01);
+      }
     } else if (mode === 'side') {
       this.controls.target.set(cx, cy, cz);
       const dx = Math.abs(bmax[0] - bmin[0]);
       const dz = Math.abs(bmax[2] - bmin[2]);
-      if (dx >= dz) {
+      if (isLongStreet) {
+        this.camera.position.set(cx - span * 0.94, cy + 2.6, cz);
+      } else if (dx >= dz) {
         this.camera.position.set(cx, cy + 1.1, cz + span * 0.92);
       } else {
         this.camera.position.set(cx + span * 0.92, cy + 1.1, cz);
@@ -1216,10 +1232,12 @@ class TokCap3DStudio {
     const grid = document.getElementById('seq-metrics-3d');
     if (!grid) return;
     const m = meta.metrics;
+    const isFullSeq = meta.eval_scope === 'full_sequence';
     const cards = [
-      { label: 'World MPJPE (W ↓)', unit: 'mm',   ours: m.ours.w,     oh: m.onlinehmr.w,     h3: m.human3r.w },
-      { label: 'World-Aligned (WA ↓)', unit: 'mm',ours: m.ours.wa,    oh: m.onlinehmr.wa,    h3: m.human3r.wa },
-      { label: 'Accel Error (Smooth ↓)', unit: 'm/s²', ours: m.ours.accel, oh: m.onlinehmr.accel, h3: m.human3r.accel }
+      { label: isFullSeq ? 'Full-Seq World (W ↓)' : 'World MPJPE (W ↓)',    unit: 'mm',   ours: m.ours.w,     oh: m.onlinehmr.w,     h3: m.human3r.w },
+      { label: isFullSeq ? 'Full-Seq Aligned (WA ↓)' : 'World-Aligned (WA ↓)', unit: 'mm', ours: m.ours.wa,    oh: m.onlinehmr.wa,    h3: m.human3r.wa },
+      { label: 'Root Error (RTE ↓)',                                         unit: '%',    ours: m.ours.rte,   oh: m.onlinehmr.rte,   h3: m.human3r.rte },
+      { label: 'Accel Error (Smooth ↓)',                                     unit: 'm/s²', ours: m.ours.accel, oh: m.onlinehmr.accel, h3: m.human3r.accel }
     ];
 
     grid.innerHTML = cards.map(c => {
@@ -1239,11 +1257,12 @@ class TokCap3DStudio {
 
   renderBarRow(name, val, maxVal, unit, color, bold) {
     const pct = Math.max(6, Math.min(100, (val / maxVal) * 100));
+    const valStr = unit === '%' ? `${val.toFixed(2)}%` : `${val.toFixed(2)} ${unit}`;
     return `
       <div class="metric-bar-row">
         <div class="metric-bar-meta">
           <span style="color:${bold ? '#f4f7fa' : '#94a3b8'};font-weight:${bold ? 600 : 400}">${name}</span>
-          <span class="val" style="color:${bold ? color : '#cbd5e1'}">${val.toFixed(2)} ${unit}</span>
+          <span class="val" style="color:${bold ? color : '#cbd5e1'}">${valStr}</span>
         </div>
         <div class="metric-bar-track">
           <div class="metric-bar-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div>

@@ -1,5 +1,46 @@
 [
   {
+    "id": "P8_64_outdoor_skateboard",
+    "title": "Outdoor Skateboard",
+    "subtitle": "EMDB-2 | 1,704 frames | full-sequence eval",
+    "tag": "0.98% RTE",
+    "eval_scope": "full_sequence",
+    "total_frames": 1704,
+    "metrics": {
+      "n_frames": 1704,
+      "valid_frames": 1704,
+      "ours": {
+        "pa": 45.20686340332031,
+        "mpjpe": 92.6602554321289,
+        "w": 675.85,
+        "wa": 568.19,
+        "accel": 4.654984474182129,
+        "rte": 0.9762025587184207
+      },
+      "onlinehmr": {
+        "pa": 50.10587692260742,
+        "mpjpe": 77.9946060180664,
+        "w": 1635.03,
+        "wa": 905.03,
+        "accel": 8.678502082824707,
+        "rte": 1.6010080106193505
+      },
+      "human3r": {
+        "pa": 44.45432662963867,
+        "mpjpe": 75.67876434326172,
+        "w": 5674.89,
+        "wa": 980.38,
+        "accel": 18.77900505065918,
+        "rte": 2.109878581397655
+      }
+    },
+    "asset_base": "assets/3d/replay_full_v2/P8_64_outdoor_skateboard",
+    "topology": "assets/3d/replay_full_v2/P8_64_outdoor_skateboard_topology.json",
+    "input_video": "assets/videos/input/replay_full_v2/P8_64_outdoor_skateboard.mp4",
+    "input_fps": 30,
+    "initial_view": "follow"
+  },
+  {
     "id": "P6_49_outdoor_big_stairs_down",
     "title": "Outdoor Big Stairs",
     "subtitle": "EMDB-2 \u00b7 1,559 frames \u00b7 full sequence",
