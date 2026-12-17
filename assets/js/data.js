@@ -2,7 +2,7 @@
    TokCap Verified Paper Data — Option A (v4a_pure_mh2, 11/11 Streaming SOTA)
    Tokenizer: v4_b4_8d_22b_refine10k | Stage 1: stage1_camerahmr (step 2000)
    Stage 2: stage2_v4a_resbeta_s1fk_aug (step 3000, res3aa + res_beta)
-   VO: 15 Hz Stride-2 DPVO-P64 + 1.5 Hz MoGe-2 + Causal 6-DoF PnP (lam_w=0.12)
+   VO: 15 Hz Stride-2 DPVO-P64 + 1.5 Hz MoGe-2 + Causal 6-DoF PnP (lam_w=0.12) + Smart 1C_B
    ========================================================================== */
 
 window.TOKCAP_DATA = {
@@ -15,7 +15,7 @@ window.TOKCAP_DATA = {
     { method: "UniCon3R (ViT-L)",  pa3: null,  mp3: 72.5,  pve3: 86.8,  acc3: null, pa1: null,  mp1: null,  acc1: null, wa2: 113.7, w2: 285.6,  rte2: 2.3,  fps: 2.4,   gpu: "A5000" },
     { method: "OnlineHMR",         pa3: 43.7,  mp3: 69.9,  pve3: 83.7,  acc3: 6.4,  pa1: 46.0,  mp1: 74.0,  acc1: 9.0,  wa2: 93.5,  w2: 310.4,  rte2: 2.2,  fps: 3.3,   gpu: "4090" },
     { method: "MoVelo",            pa3: 43.9,  mp3: 70.5,  pve3: 84.4,  acc3: null, pa1: 51.4,  mp1: 76.4,  acc1: null, wa2: 107.7, w2: 257.9,  rte2: 2.1,  fps: 4.6,   gpu: "4090" },
-    { method: "TokCap (Ours)",     pa3: 37.42, mp3: 61.89, pve3: 73.41, acc3: 6.25, pa1: 45.37, mp1: 73.11, acc1: 5.01, wa2: 84.22, w2: 226.96, rte2: 1.71, fps: 52.11, gpu: "4090", ours: true }
+    { method: "TokCap (Ours)",     pa3: 37.42, mp3: 61.89, pve3: 73.41, acc3: 6.25, pa1: 45.37, mp1: 73.11, acc1: 5.01, wa2: 79.87, w2: 217.51, rte2: 1.46, fps: 52.11, gpu: "4090", ours: true }
   ],
 
   // Chunk-size Pareto Sweep (Option A verified, RTX 4090)
@@ -37,8 +37,8 @@ window.TOKCAP_DATA = {
   ablationWorld: [
     { step: "Detector box mask only",             wa: 118.47, w: 386.36, delta: "Baseline" },
     { step: "+ Tight ViTPose keypoint rectangle", wa: 104.33, w: 327.96, delta: "-58.40 mm W" },
-    { step: "+ Causal foot-contact calibration",  wa: 98.36,  w: 258.51, delta: "-69.45 mm W" },
-    { step: "+ Causal 6-DoF image alignment",     wa: 84.22,  w: 226.96, delta: "-31.55 mm W | -58.8% 2D", best: true }
+    { step: "+ Gait-gated foot-contact calibration", wa: 97.05,  w: 258.18, delta: "-69.78 mm W" },
+    { step: "+ Causal 6-DoF image alignment",        wa: 79.87,  w: 217.51, delta: "-40.67 mm W | -58.8% 2D", best: true }
   ],
 
   // Zero-retraining multi-person demos freshly re-inferred with Option A weights (CameraHMR + Stage 2 v4a)
